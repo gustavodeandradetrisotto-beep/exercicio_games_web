@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Gamer</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container{
+            background:white;
+            width:100%;
+            max-width:600px;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#243b55;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:2px solid #ddd;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#243b55;
+        }
+
+        .buttons{
+            display:flex;
+            gap:15px;
+            margin-top:30px;
+        }
+
+        .btn{
+            flex:1;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:bold;
+            text-decoration:none;
+            text-align:center;
+        }
+
+        .btn-save{
+            background:#243b55;
+            color:white;
+        }
+
+        .btn-save:hover{
+            background:#1b2d42;
+        }
+
+        .btn-cancel{
+            background:#ddd;
+            color:#333;
+        }
+
+        .btn-cancel:hover{
+            background:#c5c5c5;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:text="${usuario.id != null} ? 'Editar Gamer' : 'Novo Gamer'">
+        Novo Gamer
+    </h1>
+
+    <form th:action="@{/salvar}" th:object="${usuario}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="form-group">
+            <label>Nickname</label>
+
+            <input type="text"
+                   th:field="*{nickname}"
+                   placeholder="Digite o nickname"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+
+            <input type="email"
+                   th:field="*{email}"
+                   placeholder="Digite o email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Jogo Favorito</label>
+
+            <input type="text"
+                   th:field="*{jogoFavorito}"
+                   placeholder="Digite o jogo favorito"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Nível</label>
+
+            <input type="number"
+                   th:field="*{nivel}"
+                   placeholder="Digite o nível"
+                   min="1"
+                   max="100"
+                   required>
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" class="btn btn-save">
+                💾 Salvar
+            </button>
+
+            <a th:href="@{/}" class="btn btn-cancel">
+                ❌ Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
